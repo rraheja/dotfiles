@@ -78,12 +78,14 @@ On_ICyan='\e[0;106m'    # Cyan
 On_IWhite='\e[0;107m'   # White
 
 # git bash completion
-if [ -f $(brew --prefix)/etc/bash_completion ]; then
-  . $(brew --prefix)/etc/bash_completion
-fi
+if command -v brew &>/dev/null; then
+  if [ -f "$(brew --prefix)/etc/bash_completion" ]; then
+    . "$(brew --prefix)/etc/bash_completion"
+  fi
 
-if [ -f `brew --prefix`/etc/bash_completion.d/git-prompt.sh ]; then
-  . `brew --prefix`/etc/bash_completion.d/git-prompt.sh
+  if [ -f "$(brew --prefix)/etc/bash_completion.d/git-prompt.sh" ]; then
+    . "$(brew --prefix)/etc/bash_completion.d/git-prompt.sh"
+  fi
 fi
 
 # Set git prompt

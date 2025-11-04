@@ -3,37 +3,42 @@
 # Rajesh Raheja
 # July 2019
 
-cd ~/Github/dotfiles
+# Exit on error, undefined variables, and pipe failures
+set -euo pipefail
+
+# Get the directory where this script is located
+DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$DOTFILES_DIR"
 
 for dotfile in * .[^.] .??*
 do
-  if [ $dotfile != ".git" ] && 
-     [ $dotfile != ".[^.]" ] && 
-     [ $dotfile != ".??*" ] && 
-     [ $dotfile != "README.md" ] &&
-     [ $dotfile != "LICENSE" ] &&
-     [ $dotfile != "setup.sh" ]
+  if [ "$dotfile" != ".git" ] &&
+     [ "$dotfile" != ".[^.]" ] &&
+     [ "$dotfile" != ".??*" ] &&
+     [ "$dotfile" != "README.md" ] &&
+     [ "$dotfile" != "LICENSE" ] &&
+     [ "$dotfile" != "setup.sh" ]
   then
-  	if [ -h $HOME/"$dotfile" ] || [ -f $HOME/"$dotfile" ] || [ -d $HOME/"$dotfile" ] 
-	then 
-		if [ -h $HOME/"$dotfile" ]
+  	if [ -h "$HOME/$dotfile" ] || [ -f "$HOME/$dotfile" ] || [ -d "$HOME/$dotfile" ] 
+	then
+		if [ -h "$HOME/$dotfile" ]
 		then
-			echo Removing existing link $HOME/"$dotfile"
-			rm -f $HOME/"$dotfile"
-			mv $HOME/"$dotfile".bak $HOME/"$dotfile"
+			echo "Removing existing link $HOME/$dotfile"
+			rm -f "$HOME/$dotfile"
+			mv "$HOME/${dotfile}.bak" "$HOME/$dotfile"
 		else
-			echo Backing up existing $HOME/"$dotfile"
-			mv $HOME/"$dotfile" $HOME/"$dotfile".bak
+			echo "Backing up existing $HOME/$dotfile"
+			mv "$HOME/$dotfile" "$HOME/${dotfile}.bak"
 		fi
 	fi
 
-  	if [[ "$1" != "-d" ]]
-	then 
-		echo Linking `pwd`/$dotfile to "$HOME"/$dotfile
-		ln -s `pwd`/$dotfile "$HOME"/$dotfile
+  	if [[ "${1:-}" != "-d" ]]
+	then
+		echo "Linking $(pwd)/$dotfile to $HOME/$dotfile"
+		ln -s "$(pwd)/$dotfile" "$HOME/$dotfile"
 	fi
   else
-    	echo Skipping $dotfile
+    	echo "Skipping $dotfile"
   fi
 done
 
@@ -47,13 +52,13 @@ done
 #	echo Google Drive not installed. Skipping linking of .ssh
 # fi
 
-osname=`uname`
+osname="$(uname)"
 if [[ "$osname" == 'Darwin' ]]; then
-	echo Install remaining applications and tools using scripts in the "workstation" repo.
+	echo "Install remaining applications and tools using scripts in the 'workstation' repo."
 elif [[ "$osname" == 'Linux' ]]; then
-	echo Start conky using : conky -c $HOME/.conky/conkyrc &
-	echo Start x11vnc using: ssh -t -L 5900:localhost:5900 'x11vnc -localhost -display :0'
+	echo "Start conky using: conky -c $HOME/.conky/conkyrc &"
+	echo "Start x11vnc using: ssh -t -L 5900:localhost:5900 'x11vnc -localhost -display :0'"
 fi
 
-echo Dotfiles setup complete on `date`.
+echo "Dotfiles setup complete on $(date)."
 exit 0

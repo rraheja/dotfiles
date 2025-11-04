@@ -1,9 +1,17 @@
 
 # Created by `pipx` on 2023-07-16 08:19:02
-export PATH="$PATH:/Users/rraheja/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 export PATH="/usr/local/sbin:$PATH"
-source /usr/local/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh 
-source /usr/local/etc/bash_completion.d/git-prompt.sh
+
+# Source zsh-autocomplete if available
+if [ -f /usr/local/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]; then
+  source /usr/local/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+fi
+
+# Source git-prompt if available
+if [ -f /usr/local/etc/bash_completion.d/git-prompt.sh ]; then
+  source /usr/local/etc/bash_completion.d/git-prompt.sh
+fi
 
   if type brew &>/dev/null; then
     FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
